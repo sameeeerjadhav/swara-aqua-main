@@ -8,9 +8,10 @@ export const SplashScreen = ({ onDone }: Props) => {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    // Start fade-out after 1.4s, then call onDone after the fade completes
-    const fadeTimer  = setTimeout(() => setLeaving(true), 1400);
-    const doneTimer  = setTimeout(() => onDone(),         1800);
+    // Brief brand moment: the login page is already mounted underneath, so fade out quickly
+    // (keeps Speed Index low; the logo is shown for under a second)
+    const fadeTimer  = setTimeout(() => setLeaving(true), 600);
+    const doneTimer  = setTimeout(() => onDone(),         900);
     return () => { clearTimeout(fadeTimer); clearTimeout(doneTimer); };
   }, [onDone]);
 

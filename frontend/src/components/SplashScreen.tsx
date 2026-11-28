@@ -8,9 +8,9 @@ export const SplashScreen = ({ onDone }: Props) => {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    // Start fade-out after 2.2s, then call onDone after the fade completes
-    const fadeTimer  = setTimeout(() => setLeaving(true), 2200);
-    const doneTimer  = setTimeout(() => onDone(),         2700);
+    // Start fade-out after 1.4s, then call onDone after the fade completes
+    const fadeTimer  = setTimeout(() => setLeaving(true), 1400);
+    const doneTimer  = setTimeout(() => onDone(),         1800);
     return () => { clearTimeout(fadeTimer); clearTimeout(doneTimer); };
   }, [onDone]);
 

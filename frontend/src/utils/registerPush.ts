@@ -1,4 +1,3 @@
-import { getToken } from 'firebase/messaging';
 import { getFirebaseMessaging } from '../config/firebase';
 import api from '../api/axios';
 
@@ -61,6 +60,7 @@ export const registerPushNotifications = async (
 
     let token: string;
     try {
+      const { getToken } = await import('firebase/messaging');
       token = await getToken(messaging, {
         vapidKey: VAPID_KEY,
         serviceWorkerRegistration: registration,

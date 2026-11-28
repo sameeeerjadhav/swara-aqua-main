@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
@@ -23,11 +23,18 @@ const PageLoader = () => (
 );
 
 const App = () => {
-  const [splashDone, setSplashDone] = useState(false);
+  // Splash plays once per browser session, so returning visits go straight to the page
+  const [splashDone, setSplashDone] = useState(() => {
+    try { return sessionStorage.getItem('splashSeen') === '1'; } catch { return false; }
+  });
+  const handleSplashDone = useCallback(() => {
+    try { sessionStorage.setItem('splashSeen', '1'); } catch { /* ignore */ }
+    setSplashDone(true);
+  }, []);
 
   return (
     <>
-      {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
+      {!splashDone && <SplashScreen onDone={handleSplashDone} />}
 
       <AuthProvider>
         <NotificationProvider>

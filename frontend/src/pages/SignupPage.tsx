@@ -118,8 +118,10 @@ export default function SignupPage() {
 
           <div className="mb-8 flex flex-col items-center text-center">
             <img
-              src="/sarvam.jpg"
+              src="/sarvam-logo.webp"
               alt="Logo"
+              width={320}
+              height={292}
               className="mb-4 object-contain max-h-32 w-auto"
               style={{
                 WebkitMaskImage: 'radial-gradient(ellipse at center, black 60%, rgba(0,0,0,0) 100%)',

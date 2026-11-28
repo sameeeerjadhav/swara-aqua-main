@@ -120,8 +120,11 @@ export default function LoginPage() {
               <motion.div key="login" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
                 <div className="mb-8 flex flex-col items-center text-center">
                   <img
-                    src="/sarvam.jpg"
+                    src="/sarvam-logo.webp"
                     alt="Logo"
+                    width={320}
+                    height={292}
+                    fetchPriority="high"
                     className="mb-4 object-contain max-h-32 w-auto"
                     style={{
                       WebkitMaskImage: 'radial-gradient(ellipse at center, black 60%, rgba(0,0,0,0) 100%)',

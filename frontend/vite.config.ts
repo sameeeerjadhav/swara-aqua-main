@@ -39,7 +39,9 @@ export default defineConfig(({ mode }) => {
             if (id.includes('framer-motion')) {
               return 'motion';
             }
-            if (id.includes('firebase')) {
+            // Only the Firebase SDK packages (not our src/config/firebase.ts wrapper),
+            // so the SDK chunk stays lazy and is not preloaded on the login screen.
+            if (id.includes('node_modules/firebase/') || id.includes('node_modules/@firebase/') || id.includes('node_modules/idb/')) {
               return 'firebase';
             }
             if (id.includes('lucide-react')) {

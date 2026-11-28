@@ -1,7 +1,6 @@
 import {
   createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode,
 } from 'react';
-import { onMessage } from 'firebase/messaging';
 import { useAuth, type Role } from './AuthContext';
 import api from '../api/axios';
 import { getFirebaseMessaging } from '../config/firebase';
@@ -150,6 +149,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
       const messaging = await getFirebaseMessaging();
       if (messaging && !fcmListenerAttached.current) {
         fcmListenerAttached.current = true;
+        const { onMessage } = await import('firebase/messaging');
         onMessage(messaging, (payload) => {
           const title = payload.notification?.title || payload.data?.title || 'Notification';
           const body = payload.notification?.body || payload.data?.body || '';

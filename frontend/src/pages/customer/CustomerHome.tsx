@@ -123,9 +123,9 @@ const BannerCarousel = () => {
 
 // ── Promo Image Carousel (static images, peek-style) ──────────────────────────
 const PROMO_IMAGES = [
-  '/show/image1.png',
-  '/show/image2.png',
-  '/show/image3.png',
+  '/show/image1.webp',
+  '/show/image2.webp',
+  '/show/image3.webp',
 ];
 
 const SLIDE_WIDTH_PERCENT = 72;

@@ -8,7 +8,9 @@ import { SplashScreen } from './components/SplashScreen';
 import { OfflineIndicator } from './components/PWAInstall';
 
 // Lazy load heavy dashboards — only downloaded when user navigates there
-const LoginPage       = lazy(() => import('./pages/LoginPage'));
+// Login is the landing page for every visitor, so it ships in the main bundle
+// (one less sequential download on a slow connection).
+import LoginPage from './pages/LoginPage';
 const SignupPage      = lazy(() => import('./pages/SignupPage'));
 const AdminDashboard  = lazy(() => import('./pages/AdminDashboard'));
 const StaffDashboard  = lazy(() => import('./pages/StaffDashboard'));

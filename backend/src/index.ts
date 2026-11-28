@@ -126,13 +126,15 @@ app.use('/uploads', express.static(uploadsDir, {
 // ── Serve React SPA in production ─────────────────────────────────────────────
 if (isProd) {
   const distPath = path.join(appRoot, 'public');
-  // Cache static assets for 1 year, HTML for no-cache
+  // Cache static assets for 1 year. HTML is revalidated by browsers every time but may be
+  // held by the CDN for 60s, so repeat visits don't wait on the origin server.
+  const HTML_CACHE_CONTROL = 'public, max-age=0, s-maxage=60, must-revalidate';
   app.use(express.static(distPath, {
     maxAge: '1y',
     etag: true,
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.html')) {
-        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.setHeader('Cache-Control', HTML_CACHE_CONTROL);
       }
     },
   }));
@@ -140,6 +142,7 @@ if (isProd) {
     if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
       return next();
     }
+    res.setHeader('Cache-Control', HTML_CACHE_CONTROL);
     res.sendFile(path.join(distPath, 'index.html'));
   });
 }
